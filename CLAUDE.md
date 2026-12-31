@@ -9,7 +9,7 @@ ContainerLab / cRPD ベースのエミュレーション環境構築までをつ
 ## 重要な前提・制約
 
 - **Rubyバージョン:** 3.4 以上
-- **`topolint` gem:** 未公開。`local_gems/` に展開して使う ([手順](docs/api/verification.md))。実行には `yanglint` (`libyang3-tools`) も必要。公開版に切り替えるまで、この依存を含む変更は push しない (CI とイメージのビルドが失敗する)
+- **`topolint` gem:** GitHub Packages (`ool-mddo` org) から取得し、版を固定する。実行には `yanglint` (`libyang3-tools`) も必要 ([docs/api/verification.md](docs/api/verification.md))
 - **`netomox` gem:** GitHub Packages (`ool-mddo` org) からのみ取得可能。`bundle install` に GitHub 認証が必要
 - **ポート番号:** 9292 に hardcode あり（[lib/api/helpers_usecase.rb](lib/api/helpers_usecase.rb) L50, L64）
   - `external_as_topology` / `iperf_commands` API が自身に HTTP リクエストを送る self-call 設計

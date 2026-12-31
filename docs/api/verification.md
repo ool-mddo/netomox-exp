@@ -40,16 +40,8 @@ curl -s http://localhost:9292/topologies/mddo-ospf/original_asis/topology/verify
 
 `strict` は、呼び出し元 (model-conductor) が保存の失敗を扱わないため、まだ使わない。拒否すると、呼び出し元には成功に見えたまま、データが保存されない (上書きの場合は古いデータが残る)。
 
-## topolint gem (公開するまで)
+## topolint gem
 
-topolint は未公開のため、ローカルで作った gem を `local_gems/` (git 管理外) に展開して使う。
+[topolint](https://github.com/ool-mddo/topolint) は GitHub Packages (`ool-mddo`) から取得する。`netomox` と同じ認証が必要で、版は `Gemfile` で固定する (YANG スキーマが gem に含まれるため、版を上げると検査内容が変わる)。
 
-```shell
-# topolint のリポジトリで
-gem build topolint.gemspec
-# netomox-exp で
-gem unpack /path/to/topolint-0.1.1.gem --target local_gems
-gem specification /path/to/topolint-0.1.1.gem --ruby > local_gems/topolint-0.1.1/topolint.gemspec
-```
-
-`yanglint` (Debian / Ubuntu の `libyang3-tools`) が必要。パスは `TOPOLINT_YANGLINT` で指定できる。
+`yanglint` (Debian / Ubuntu の `libyang3-tools`) は gem に含まれないので、別途インストールする。パスは `TOPOLINT_YANGLINT` で指定できる。

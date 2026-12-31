@@ -5,7 +5,6 @@ AllCops:
   NewCops: enable
   TargetRubyVersion: 3.4
   Exclude:
-    - 'local_gems/**/*'
     - 'vendor/**/*'
 
 # specs are naturally long blocks
