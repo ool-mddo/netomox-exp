@@ -9,10 +9,11 @@ ContainerLab / cRPD ベースのエミュレーション環境構築までをつ
 ## 重要な前提・制約
 
 - **Rubyバージョン:** 3.4 以上
+- **`topolint` gem:** 未公開。`local_gems/` に展開して使う ([手順](docs/api/verification.md))。実行には `yanglint` (`libyang3-tools`) も必要。公開版に切り替えるまで、この依存を含む変更は push しない (CI とイメージのビルドが失敗する)
 - **`netomox` gem:** GitHub Packages (`ool-mddo` org) からのみ取得可能。`bundle install` に GitHub 認証が必要
 - **ポート番号:** 9292 に hardcode あり（[lib/api/helpers_usecase.rb](lib/api/helpers_usecase.rb) L50, L64）
   - `external_as_topology` / `iperf_commands` API が自身に HTTP リクエストを送る self-call 設計
-- **URL マッチ順序:** `/layer_type_:layer_type` と `/verify` は `/:layer` より先にマウントする必要がある
+- **URL マッチ順序:** `/layer_type_:layer_type`、`/verify`、`/verify_schema` は `/:layer` より先にマウントする必要がある
   （[lib/api/topologies/network/snapshot/topology.rb](lib/api/topologies/network/snapshot/topology.rb) L62-63 参照）
 - **`ns_convert_table.json` の事前初期化:** `converted_topology`, `batfish_layer1_topology`,
   `containerlab_topology`, `nodes`, `interfaces`, `config_params` の各 API はスナップショット
@@ -36,6 +37,7 @@ ContainerLab / cRPD ベースのエミュレーション環境構築までをつ
 | `MDDO_PROFILES_DIR` | `profiles` | netoviz2 のダイアグラムプロファイル (人が書く YAML) のルートディレクトリ (`<network>/<名前>.yaml`)。読み取りのみ |
 | `NETOMOX_EXP_LOG_LEVEL` | `info` | ログレベル（fatal / error / warn / info / debug） |
 | `NETOMOX_LOG_LEVEL` | `info` | netomox gem のログレベル |
+| `NETOMOX_EXP_SCHEMA_CHECK` | `warn` | topology 保存時の YANG スキーマ検証 (`off` / `warn` / `strict`。[docs/api/verification.md](docs/api/verification.md)) |
 
 ## 開発コマンド
 

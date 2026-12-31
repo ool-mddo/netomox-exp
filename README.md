@@ -55,6 +55,8 @@ Log level variable:
 - `NETOMOX_EXP_LOG_LEVEL` (default `info`)
 - select a value from `fatal`, `error`, `warn`, `info` and `debug`
 
+`NETOMOX_EXP_SCHEMA_CHECK` (default `warn`): YANG schema check at saving topology data (`off` / `warn` / `strict`)
+
 ## Run REST API server
 
 ```shell

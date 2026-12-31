@@ -18,6 +18,9 @@ group :production do
   gem 'rack', '>= 1.3.0', '< 3' # grape restriction
   gem 'rake', '>= 13.0.6'
   gem 'thor', '~> 1.2.1'
+  # YANG schema check of topology data (yanglint is required at runtime)
+  # NOTE: a locally built gem until topolint is published (see docs/api/verification.md)
+  gem 'topolint', path: 'local_gems/topolint-0.1.1'
   gem 'webrick', '~> 1.8.2'
 end
 

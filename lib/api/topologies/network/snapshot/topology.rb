@@ -7,6 +7,7 @@ require 'lib/topology_builder/topology_builder'
 require_relative 'topology/layer'
 require_relative 'topology/layer_type'
 require_relative 'topology/verify_layers'
+require_relative 'topology/verify_schema'
 
 module NetomoxExp
   module ApiRoute
@@ -31,6 +32,10 @@ module NetomoxExp
               logger.debug("[post #{api_path}] query_snapshot_dir: #{query_snapshot_dir}")
               TopologyBuilder.generate_data(query_snapshot_dir)
             end
+
+          # check the data with YANG schema (see NETOMOX_EXP_SCHEMA_CHECK)
+          rejected = SchemaChecker.new(logger:).rejection(topology_data, "#{network}/#{snapshot}")
+          error!(rejected.last, rejected.first) if rejected
 
           # generate(overwrite) topology data
           topology_dir = File.join(TOPOLOGIES_DIR, network, snapshot)
@@ -61,6 +66,7 @@ module NetomoxExp
         # NOTICE: url match sequence
         mount ApiRoute::LayerType # 1st match; /layer_type_:layer_type
         mount ApiRoute::VerifyLayers # 2nd match; /verify (must be before /:layer, or it is shadowed)
+        mount ApiRoute::VerifySchema # /verify_schema (must be before /:layer, too)
         mount ApiRoute::Layer # 3rd match; /:layer
       end
     end

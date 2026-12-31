@@ -3,6 +3,8 @@
 *.swp
 
 *.gem
+# unpacked topolint gem (until it is published)
+/local_gems/
 *.rbc
 /.config
 /coverage/

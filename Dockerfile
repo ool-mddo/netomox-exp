@@ -5,7 +5,7 @@ COPY . /netomox-exp
 
 # install required runtime packages
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl jq less \
+    && apt-get install -y --no-install-recommends curl jq less libyang3-tools \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

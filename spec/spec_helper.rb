@@ -14,6 +14,8 @@ ENV['MDDO_USECASES_DIR'] = File.join(SPEC_TMP_ROOT, 'usecases')
 ENV['MDDO_PROFILES_DIR'] = File.join(SPEC_TMP_ROOT, 'profiles')
 ENV['NETOMOX_EXP_LOG_LEVEL'] ||= 'fatal'
 ENV['NETOMOX_LOG_LEVEL'] ||= 'fatal'
+# do not run yanglint at each registration of topology data (schema check specs set the mode)
+ENV['NETOMOX_EXP_SCHEMA_CHECK'] = 'off'
 
 SPEC_ROOT = __dir__
 $LOAD_PATH.unshift(File.expand_path('..', __dir__)) # `require 'lib/...'` style used in app

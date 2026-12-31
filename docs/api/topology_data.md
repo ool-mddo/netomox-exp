@@ -26,6 +26,7 @@ curl -X DELETE http://localhost:9292/topologies/mddo-fw/original_asis_conduit1
 
 * POST `/topologies/<network>/<snapshot>/topology`
   * `topology_data`: RFC8345 形式のトポロジデータ
+* 保存の直前に YANG スキーマで検証する ([保存時の自動チェック](verification.md#保存時の自動チェック))。`strict` の設定では、違反があると保存せず 422 を返す
 
 ```shell
 # topology.json

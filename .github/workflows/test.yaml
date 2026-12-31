@@ -8,6 +8,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # same as the base image of Dockerfile (yanglint of libyang3-tools is used by specs)
+    container: ruby:3.4.12-slim
     permissions:
       contents: read
       packages: read
@@ -17,14 +19,16 @@ jobs:
       # enable the optional `test` group in Gemfile (rspec, rack-test)
       BUNDLE_WITH: test
     steps:
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential git libyang3-tools
+
       - name: checkout
         uses: actions/checkout@v4
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4'
-          bundler-cache: true
+      - name: Install gems
+        run: bundle install
 
       - name: Run rubocop
         run: bundle exec rake rubocop
