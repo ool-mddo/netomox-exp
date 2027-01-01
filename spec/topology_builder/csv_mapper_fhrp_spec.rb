@@ -42,6 +42,16 @@ RSpec.describe NetomoxExp::TopologyBuilder::CSVMapper::FhrpPropertiesTable do
     end
   end
 
+  describe 'empty Source_Address' do
+    it 'is read as an empty string' do
+      row = "0,r1[ge-0/0/0.0],1,\"['10.0.0.254']\",,100,True,True"
+      files = { 'vrrp_props.csv' => "#{header}\n#{row}\n", 'hsrp_props.csv' => "#{header}\n" }
+      with_query_dir(files) do |dir|
+        expect(described_class.new(dir).records.map(&:source_address)).to eq ['']
+      end
+    end
+  end
+
   describe '#find_all_records_by_node_intf' do
     let(:table) { described_class.new(query_dir) }
 

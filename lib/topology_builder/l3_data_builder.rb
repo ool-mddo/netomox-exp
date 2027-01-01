@@ -399,10 +399,12 @@ module NetomoxExp
       # @param [Netomox::PseudoDSL::PNode] l3_node Layer3 node
       # @return [Array<Hash>] A list of layer3 node prefix (connected routes)
       def node_prefixes_at_l3_node(l3_node)
-        find_all_l3_tps_has_ipaddr(l3_node).map do |tp|
+        prefixes = find_all_l3_tps_has_ipaddr(l3_node).map do |tp|
           ip = IPAddress::IPv4.new(tp.attribute[:ip_addrs][0])
           { prefix: "#{ip.network}/#{ip.prefix}", metric: 0, flags: %w[connected] }
         end
+        # multiple term-points can be in the same subnet
+        prefixes.uniq { |p| p[:prefix] }
       end
 
       # @param [Netomox::PseudoDSL::PNode] l3_node Update target node

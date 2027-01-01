@@ -13,9 +13,23 @@ module NetomoxExp
 
         # @param [String] target Target network (config) data name
         # @param [String] table_file CSV File name
-        def initialize(target, table_file)
-          @orig_table = CSV.table("#{target}/#{table_file}")
+        # @param [Array<Symbol>] string_columns Columns to read as String even if the value looks like a number
+        def initialize(target, table_file, string_columns: [])
+          @orig_table = CSV.table("#{target}/#{table_file}", converters: numeric_converter(string_columns))
           @records = []
+        end
+
+        private
+
+        # @param [Array<Symbol>] string_columns Columns excluded from numeric conversion
+        # @return [Proc] CSV field converter, same as `:numeric` except for string_columns
+        def numeric_converter(string_columns)
+          lambda do |field, info|
+            next field if string_columns.include?(info.header)
+
+            converted = CSV::Converters[:integer].call(field)
+            converted.is_a?(String) ? CSV::Converters[:float].call(converted) : converted
+          end
         end
       end
 

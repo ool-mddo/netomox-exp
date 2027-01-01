@@ -37,7 +37,7 @@ module NetomoxExp
           protocols = definition['statements']
                       .filter { |s| s['class'] == 'org.batfish.datamodel.routing_policy.statement.If' }
                       .map { |s| extract_protocols_in_statement(s) }
-          protocols.reject(&:empty?).flatten
+          protocols.flatten.compact.uniq
         end
 
         # Structure definition (string) to data object

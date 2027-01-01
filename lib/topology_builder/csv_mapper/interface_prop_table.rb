@@ -161,7 +161,7 @@ module NetomoxExp
       class InterfacePropertiesTable < TableBase
         # @param [String] target Target network (config) data name
         def initialize(target)
-          super(target, 'interface_props.csv')
+          super(target, 'interface_props.csv', string_columns: %i[description])
           @records = @orig_table.map { |r| InterfacePropertiesTableRecord.new(r) }
         end
 

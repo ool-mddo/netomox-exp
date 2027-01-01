@@ -23,7 +23,7 @@ ContainerLab / cRPD ベースのエミュレーション環境構築までをつ
   `conduit_topology` API が既存の `*_conduitN` スナップショットを削除する際に使用される。
   失敗しても後続処理は続行 (デバッグのため残す設計)。
 - **`eval` 使用:** CSV の配列フィールドのパース時に `eval` を使用している
-  ([lib/topology_builder/csv_mapper/table_base.rb](lib/topology_builder/csv_mapper/table_base.rb) L51)
+  ([lib/topology_builder/csv_mapper/table_base.rb](lib/topology_builder/csv_mapper/table_base.rb) の `parse_array_string`)
 - **JSON gem:** v3.x を使用。`JSON.parse` / `JSON.dump` はオプションなしで呼び出しており互換性に問題なし
 - **CSV gem:** Ruby 3.4 以降は明示的に Gemfile へ記載が必要（`require 'csv'` は lib 内で使用中）
 

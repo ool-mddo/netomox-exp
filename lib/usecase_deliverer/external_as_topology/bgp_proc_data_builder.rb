@@ -22,7 +22,7 @@ module NetomoxExp
       POLICY_ADV_ALL_PREFIXES = {
         name: 'advertise-all-prefixes',
         statements: [
-          { name: 10, conditions: [{ rib: 'inet.0' }], actions: [{ target: 'accept' }] }
+          { name: '10', conditions: [{ rib: 'inet.0' }], actions: [{ target: 'accept' }] }
         ]
       }.freeze
       # all routes

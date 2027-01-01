@@ -89,7 +89,7 @@ module NetomoxExp
           rec ? rec.ospf_redistribute_protocols : []
         end
         debug_print "  # ospf-redistribute: #{redistribute_protocols.flatten}"
-        redistribute_protocols.flatten.map { |proto| { protocol: proto } }
+        redistribute_protocols.flatten.uniq.map { |proto| { protocol: proto } }
       end
 
       # @param [Netomox::PseudoDSL::PNode] l3_node Layer3 node

@@ -72,7 +72,7 @@ module NetomoxExp
       class BgpPeerConfigurationTable < TableBase
         # @param [String] target Target network (config) data name
         def initialize(target)
-          super(target, 'bgp_peer_conf.csv')
+          super(target, 'bgp_peer_conf.csv', string_columns: %i[description cluster_id peer_group])
           @records = @orig_table.map { |r| BgpPeerConfigurationTableRecord.new(r) }
         end
 

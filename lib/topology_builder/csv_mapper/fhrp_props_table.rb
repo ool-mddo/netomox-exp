@@ -36,7 +36,7 @@ module NetomoxExp
 
           @group_id = record[:group_id].to_i
           @virtual_addresses = parse_array_string(record[:virtual_addresses])
-          @source_address = record[:source_address]
+          @source_address = record[:source_address] || ''
           @priority = record[:priority].to_i
           @preempt = record[:preempt]
           @active = record[:active]

@@ -169,7 +169,8 @@ module NetomoxExp
         @network.nodes.each do |local_node|
           debug_print "# Target = local_node: #{local_node.name}"
           local_node.tps.each do |local_tp|
-            local_ip, remote_ip = local_tp.attribute.fetch_values(:local_ip, :remote_ip)
+            local_ip = local_tp.attribute[:local_ip]
+            remote_ip = local_tp.attribute[:remote_ip]
             # cannot complement local_ip...it has external peer?
             next if local_ip.nil?
 
@@ -198,7 +199,7 @@ module NetomoxExp
           peer_group: peer_rec.peer_group,
           import_policies: reject_referred_policy(peer_rec.node, peer_rec.import_policy),
           export_policies: reject_referred_policy(peer_rec.node, peer_rec.export_policy)
-        }
+        }.compact
       end
 
       # @param [Array<CSVMapper::NamedStructuresTableRecord>] routing_policy_recs Named structure (routing-policy) recs
@@ -313,7 +314,7 @@ module NetomoxExp
           confederation_id: proc_rec.confederation_id,
           confederation_members: proc_rec.confederation_members,
           route_reflector: proc_rec.route_reflector
-        }
+        }.compact
       end
       # rubocop:disable Metrics/AbcSize
 
