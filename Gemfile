@@ -6,7 +6,7 @@ git_source(:github) { |repo_name| "https://github.com/#{repo_name}" }
 
 group :production do
   source 'https://rubygems.pkg.github.com/ool-mddo' do
-    gem 'netomox', '>= 0.16.0'
+    gem 'netomox', '0.16.1.pre1'
     # YANG schema check of topology data (yanglint is required at runtime)
     gem 'topolint', '0.2.0.pre1'
   end
