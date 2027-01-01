@@ -13,13 +13,6 @@ RSpec.describe NetomoxExp::ConvertNamespace::NamespaceConverter do
                    .map { |tp| tp['tp-id'] }
   end
 
-  # @return [Hash{String => Array<String>}] "network-id/node-id" => top-level flags
-  def flagged_nodes(topology)
-    topology['ietf-network:networks']['network'].each_with_object({}) do |nw, h|
-      (nw['node'] || []).each { |n| h["#{nw['network-id']}/#{n['node-id']}"] = n['flag'] if n['flag'] }
-    end
-  end
-
   # @return [Array<String>] names of layer3 nodes which have "firewall" flag in its node attribute
   def firewall_flagged_names(topology)
     nodes = ConverterHelper.nodes_of(topology, 'layer3')
@@ -151,15 +144,6 @@ RSpec.describe NetomoxExp::ConvertNamespace::NamespaceConverter do
     expect(conv_nodes.select { |n| n.dig('mddo-topology:l3-node-attributes', 'firewall') }.map { |n| n['node-id'] })
       .to match_array fw_names
     expect(firewall_flagged_names(converted)).to match_array fw_names
-    expect(conv_nodes.select { |n| n.key?('flag') }).to be_empty
-  end
-
-  it 'keeps top-level node flags of the old form before and after the conversion' do
-    old_form = ConverterHelper.with_flags_at(original, :top_level)
-    old_converted = ConverterHelper.ns_converter_for(old_form).convert
-
-    expect(flagged_nodes(old_converted)).to eq flagged_nodes(old_form)
-    expect(flagged_nodes(old_converted)).not_to be_empty
   end
 
   describe 'attribute of the networks container (mddo-topology:networks-attributes)' do
@@ -188,14 +172,6 @@ RSpec.describe NetomoxExp::ConvertNamespace::NamespaceConverter do
     back = ConverterHelper.ns_converter_for(converted).convert
 
     expect(firewall_flagged_names(back)).to match_array %w[site-a-fw-1 site-a-fw-2 site-b-fw-1 site-b-fw-2]
-  end
-
-  it 'keeps top-level node flags of the old form in the backward conversion' do
-    old_converted = ConverterHelper.ns_converter_for(ConverterHelper.with_flags_at(original, :top_level)).convert
-    back = ConverterHelper.ns_converter_for(old_converted).convert
-
-    expect(flagged_nodes(back)).to eq flagged_nodes(old_converted)
-    expect(flagged_nodes(back)).not_to be_empty
   end
 
   it 'keeps link count and every link endpoint refers to an existing term-point' do

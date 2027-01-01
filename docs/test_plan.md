@@ -219,6 +219,7 @@ netomox-exp (Ruby 3.4 / Grape REST API, lib 88 ファイル・約 9,000 行) に
   これにより `emulated_*` の topology から ns_convert_table を生成しても FW ノードを判定できる。
   spec: `namespace_converter_spec.rb` (変換前後・逆変換)、`upper_layer3_filter_spec.rb`、`convert_table_spec.rb` (emulated からの表生成)。
   `spec/fixtures/topologies/mddo-fw/emulated_asis.topology.json` は復元後の出力で更新した (差分は FW 4 ノードの `flag` のみ)。
+  (追記: 現在の `flag` は `mddo-topology:l3-node-attributes` にあり、netomox gem が保持する。この復元処理は削除した。)
 
 ### 既知の未修正事項 (コード側)
 

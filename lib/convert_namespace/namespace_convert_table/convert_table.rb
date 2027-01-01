@@ -63,8 +63,7 @@ module NetomoxExp
       end
 
       # @param [Hash] topology_data Topology data (RFC8345 Hash)
-      # @return [Set<String>] Set of firewall node names
-      #   (from `flag` of l3 node attribute, or from top-level "flag" of the node (old form))
+      # @return [Set<String>] Set of firewall node names (from `flag` of l3 node attribute)
       def extract_l3_firewall_node_names(topology_data)
         networks = topology_data.dig('ietf-network:networks', 'network') || []
         l3_nw = networks.find { |nw| nw['network-id'] == 'layer3' }
@@ -78,8 +77,7 @@ module NetomoxExp
       # @param [Hash] node Node data (RFC8345 Hash)
       # @return [Boolean] True if the node has "firewall" flag
       def firewall_flag?(node)
-        flags = [node.dig('mddo-topology:l3-node-attributes', 'flag'), node['flag']]
-        flags.any? { |f| f&.include?('firewall') }
+        node.dig('mddo-topology:l3-node-attributes', 'flag')&.include?('firewall')
       end
 
       public

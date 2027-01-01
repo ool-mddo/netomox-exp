@@ -35,10 +35,4 @@ RSpec.describe NetomoxExp::ConvertNamespace::UpperLayer3Filter do
     end
     expect(fw_nodes.map { |n| n['node-id'] }).to match_array %w[site-a-fw-1 site-a-fw-2 site-b-fw-1 site-b-fw-2]
   end
-
-  it 'keeps the top-level firewall flag of the old form' do
-    old_filtered = described_class.new(ConverterHelper.with_flags_at(original, :top_level)).filter
-    fw_nodes = ConverterHelper.nodes_of(old_filtered, 'layer3').select { |n| n['flag']&.include?('firewall') }
-    expect(fw_nodes.map { |n| n['node-id'] }).to match_array %w[site-a-fw-1 site-a-fw-2 site-b-fw-1 site-b-fw-2]
-  end
 end

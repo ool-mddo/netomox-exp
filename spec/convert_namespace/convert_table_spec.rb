@@ -96,20 +96,15 @@ RSpec.describe NetomoxExp::ConvertNamespace::ConvertTable do
   end
 
   describe 'firewall node detection' do
-    %i[attribute top_level].each do |position|
-      it "detects firewall nodes by the flag in #{position}" do
-        t = described_class.new.tap { |ct| ct.load_from_topology(ConverterHelper.with_flags_at(topology, position)) }
-
-        # as a firewall node: JunOS names are kept (not renumbered as ethN.0)
-        expect(t.tp_name_table.to_data['site-a-fw-1']['ge-0/0/1.0']['l3_model']).to eq 'ge-0/0/1.0'
-        expect(t.to_hash).to eq table.to_hash
-      end
+    it 'detects firewall nodes by the flag of the node attribute' do
+      # as a firewall node: JunOS names are kept (not renumbered as ethN.0)
+      expect(table.tp_name_table.to_data['site-a-fw-1']['ge-0/0/1.0']['l3_model']).to eq 'ge-0/0/1.0'
     end
 
     it 'handles a node without "firewall" flag as a cRPD node' do
-      data = ConverterHelper.with_flags_at(topology, :top_level)
+      data = FixtureHelper.deep_dup(topology)
       l3 = data['ietf-network:networks']['network'].find { |nw| nw['network-id'] == 'layer3' }
-      l3['node'].find { |n| n['node-id'] == 'site-a-fw-1' }.delete('flag')
+      l3['node'].find { |n| n['node-id'] == 'site-a-fw-1' }['mddo-topology:l3-node-attributes'].delete('flag')
       t = described_class.new.tap { |ct| ct.load_from_topology(data) }
       # without the flag the node is handled as a cRPD node (ethN.0)
       expect(t.tp_name_table.to_data['site-a-fw-1']['ge-0/0/1.0']['l3_model']).to eq 'eth1.0'

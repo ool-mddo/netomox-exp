@@ -111,7 +111,7 @@ FW アトリビュートの JSON スキーマは複数リポジトリをまた�
 
 このファイルには以下が記載されている:
 - per-node JSON / topology endpoint payload / topology.json 内の配置の各スキーマ
-- `flag: ["firewall"]` と `firewall` アトリビュートの二重構造の説明
+- l3 ノードアトリビュートの `flag: ["firewall"]` と `firewall` アトリビュートの二重構造の説明
 - netomox gem の `ATTR_DEFS[ext:]` との整合性制約
 
 ## netoviz2 向け API (`/topologies/:network/:snapshot/netoviz2/*`, `/topologies/:network/netoviz2/profiles`)
@@ -128,7 +128,7 @@ netoviz2 (汎用トポロジビューワー) が必要とする構造を、`topo
 | `GET /topologies/:network/netoviz2/profiles` | network のダイアグラムプロファイル (schematic レイアウト用)。`$MDDO_PROFILES_DIR/<network>/*.{yaml,yml}` を **JSON に変換して**返す (snapshot には依存しない) |
 
 * 実装: ロジックは `lib/netoviz2/` (`ObjectId`、`Model`、`LayerGraph`、各 `*Builder`、`ModelCache`)、API は `lib/api/topologies/network/snapshot/netoviz2_api.rb` と `lib/api/helpers_netoviz2.rb`。
-* **整形処理は netomox gem のオブジェクトモデルを使う** (生の Hash を直接操作しない)。`attributes` は gem が保持する属性 (`attribute.to_data`) をそのまま返す。gem が保持しないキー (node 直下の `flag` など) は表示されない (必要なら gem 側に追加する)。
+* **整形処理は netomox gem のオブジェクトモデルを使う** (生の Hash を直接操作しない)。`attributes` は gem が保持する属性 (`attribute.to_data`) をそのまま返す。gem が保持しないキー (node 直下の未宣言のキーなど) は表示されない (必要なら gem 側に追加する)。
 * オブジェクトの ID: 各セグメントをパーセントエンコードして `/` で連結 (node `<nw>/<node>`、tp `<nw>/<node>/<tp>`、link `<nw>/~link/<link-id>`)。ID の先頭セグメントは layer の ID。
 * diff: `_diff_state_` から状態を導出し、`added` / `deleted` / `changed` のときだけ `diff` を付ける。`_diff_state_` は diff でないトポロジにも `kept` で入っている (netomox が常に出力する) ため、存在では判定しない。
 * ETag (`v<スキーマ版>-<mtime>-<size>`): GET は `If-None-Match` に一致すると 304。モデルは ETag をキーに直近 2 件をキャッシュする (想定上限 (30,000 TP) では 1 リクエスト約 2.8 秒のため)。
@@ -147,9 +147,8 @@ netoviz2 (汎用トポロジビューワー) が必要とする構造を、`topo
 layer3 ノードが FW ノード（vSRX）かどうかで変換ルールを分けている。
 
 **FW ノード判定 (`firewall_node?` in `convert_table_base.rb`):**  
-RFC8345 トップレベルの `"flag": ["firewall"]` を持つノードを FW ノードと判定する。
-この `flag` は netomox gem が扱わないため、`NamespaceConverterBase#restore_node_flags` が元の topology JSON から復元し、
-変換前・後 (`NamespaceConverter#convert` / `UpperLayer3Filter#filter`) のどちらの出力にも常に残る。
+`mddo-topology:l3-node-attributes` の `flag` に `"firewall"` を持つノードを FW ノードと判定する。
+この `flag` は netomox gem が属性として保持するので、変換前・後のどちらの出力にも残る。
 `ConvertTable#load_from_topology` が生の topology JSON から FW ノード名 Set を抽出し (`extract_l3_firewall_node_names`)、
 全サブテーブルに注入 (`firewall_node_names=`)。`node.attribute.firewall` は全ノードで常に non-nil のため使用不可。
 

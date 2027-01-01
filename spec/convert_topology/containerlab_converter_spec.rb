@@ -86,7 +86,6 @@ RSpec.describe NetomoxExp::ConvertTopology::ContainerLabConverter do
       data = FixtureHelper.deep_dup(emulated)
       l3 = data['ietf-network:networks']['network'].find { |nw| nw['network-id'] == 'layer3' }
       l3['node'].each do |n|
-        n.delete('flag')
         n['mddo-topology:l3-node-attributes']&.delete('firewall')
       end
       c = described_class.new(data, 'layer3', ns_converter, options).convert
