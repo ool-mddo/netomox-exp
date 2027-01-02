@@ -42,6 +42,8 @@ curl -s http://localhost:9292/topologies/mddo-ospf/original_asis/topology/verify
 
 ## topolint gem
 
+topolint は、検証のほかに、トポロジデータの [XML での取得](topology_data.md#xml-での取得) の変換にも使う (0.3.0 以降が必要)。
+
 [topolint](https://github.com/ool-mddo/topolint) は GitHub Packages (`ool-mddo`) から取得する。`netomox` と同じ認証が必要で、版は `Gemfile` で固定する (YANG スキーマが gem に含まれるため、版を上げると検査内容が変わる)。
 
 `yanglint` (Debian / Ubuntu の `libyang3-tools`) は gem に含まれないので、別途インストールする。パスは `TOPOLINT_YANGLINT` で指定できる。

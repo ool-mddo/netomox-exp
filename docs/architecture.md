@@ -30,7 +30,7 @@ netomox-exp
     ▼
 MDDO_TOPOLOGIES_DIR/<network>/<snapshot>/topology.json
     │
-    ├─ GET /topologies/:network/:snapshot/topology          → トポロジ取得
+    ├─ GET /topologies/:network/:snapshot/topology          → トポロジ取得 (Accept ヘッダで XML も可)
     │
     ├─ POST /topologies/:network/:snapshot/ns_convert_table  → 名前空間変換テーブル生成
     │       └─ <snapshot>/ns_convert_table.json

@@ -8,7 +8,7 @@ group :production do
   source 'https://rubygems.pkg.github.com/ool-mddo' do
     gem 'netomox', '>= 0.16.1'
     # YANG schema check of topology data (yanglint is required at runtime)
-    gem 'topolint', '0.2.0'
+    gem 'topolint', '0.3.0.pre1'
   end
 
   gem 'csv'
@@ -34,5 +34,6 @@ end
 # enable with `bundle config set --local with test` or `BUNDLE_WITH=test`
 group :test, optional: true do
   gem 'rack-test', '>= 2.0'
+  gem 'rexml' # to read XML responses
   gem 'rspec', '>= 3.13'
 end

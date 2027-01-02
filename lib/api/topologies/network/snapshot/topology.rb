@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'lib/api/helpers_yang_xml'
 require 'lib/api/rest_api_base'
 require 'lib/convert_namespace/upper_layer3_filter'
 require 'lib/topology_builder/topology_builder'
@@ -13,6 +14,8 @@ module NetomoxExp
   module ApiRoute
     # namespace /topology
     class Topology < RestApiBase
+      helpers HelpersYangXml
+
       desc 'Post (register) topology data'
       # rubocop:disable-next Metrics/BlockLength
       resource 'topology' do
@@ -46,12 +49,14 @@ module NetomoxExp
           read_topology_file(network, snapshot)
         end
 
-        desc 'Get topology data'
+        desc 'Get topology data (XML with `Accept: application/yang-data+xml`)'
         get do
           network, snapshot = %i[network snapshot].map { |key| params[key] }
+          topology_data = read_topology_file(network, snapshot)
+          header 'Vary', 'Accept'
 
           # response
-          read_topology_file(network, snapshot)
+          yang_xml_requested? ? respond_yang_xml(topology_data) : topology_data
         end
 
         desc 'Get topology data (L3+ layers)'

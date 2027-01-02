@@ -43,6 +43,27 @@ curl -X POST -H "Content-Type: application/json" -d @topology.json \
 curl http://localhost:9292/topologies/pushed_configs/mddo_network/topology
 ```
 
+### XML での取得
+
+`Accept: application/yang-data+xml` を指定すると、XML (RFC 7950 のエンコーディング) で返す。指定しなければ JSON
+(`*/*` や `application/xml` でも JSON)。
+
+```shell
+curl -H 'Accept: application/yang-data+xml' http://localhost:9292/topologies/pushed_configs/mddo_network/topology
+```
+
+* `_diff_state_` と空の一覧は XML に含まれない
+* 順序に意味がない一覧は、JSON と並び順が変わることがある
+* 変換は YANG スキーマでの検査を伴う (`NETOMOX_EXP_SCHEMA_CHECK` の設定に関係しない)
+
+エラーの本文は JSON。
+
+| 状況 | status | 本文 |
+|---|---|---|
+| ファイルがない | 404 | `{"error": "Not found: ..."}` |
+| スキーマ違反で変換できない | 422 | [スキーマ検証](verification.md) の検証結果と同じ形式 |
+| yanglint や topolint が使えない | 503 | `{"error": "..."}` |
+
 layer3 とその上位レイヤだけを取得する。
 
 * GET `/topologies/<network>/<snapshot>/topology/upper_layer3`

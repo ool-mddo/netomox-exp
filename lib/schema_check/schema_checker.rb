@@ -38,16 +38,15 @@ module NetomoxExp
     # @raise [NetworkNotFound]
     # @raise [Unavailable]
     def check(data, networks: [])
-      validator = load_validator
-      # check the data as it will be written into a file
-      validator.validate(JSON.parse(JSON.generate(data)), networks:)
-    rescue Unavailable
-      raise
-    rescue StandardError => e
-      # NOTE: Topolint is not defined if the gem could not be loaded
-      raise NetworkNotFound, e.message if defined?(Topolint::NetworkNotFound) && e.is_a?(Topolint::NetworkNotFound)
+      with_validator(data) { |validator, input| validator.validate(input, networks:) }
+    end
 
-      raise Unavailable, "#{e.class}: #{e.message}"
+    # Check the data and convert it into XML
+    # @param [Hash] data Topology data
+    # @return [Topolint::Result] `output` has the XML text if the data is valid
+    # @raise [Unavailable]
+    def to_xml(data)
+      with_validator(data) { |validator, input| validator.to_xml(input) }
     end
 
     # Check the data before saving it, according to the mode
@@ -69,6 +68,20 @@ module NetomoxExp
     end
 
     private
+
+    # run the block with the validator, and unify errors of it
+    def with_validator(data)
+      validator = load_validator
+      # check the data as it will be written into a file
+      yield validator, JSON.parse(JSON.generate(data))
+    rescue Unavailable
+      raise
+    rescue StandardError => e
+      # NOTE: Topolint is not defined if the gem could not be loaded
+      raise NetworkNotFound, e.message if defined?(Topolint::NetworkNotFound) && e.is_a?(Topolint::NetworkNotFound)
+
+      raise Unavailable, "#{e.class}: #{e.message}"
+    end
 
     # NOTE: load topolint at the first check, to run the server without it (e.g. an old container image)
     def load_validator

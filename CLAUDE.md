@@ -9,12 +9,12 @@ ContainerLab / cRPD ベースのエミュレーション環境構築までをつ
 ## 重要な前提・制約
 
 - **Rubyバージョン:** 3.4 以上
-- **`topolint` gem:** GitHub Packages (`ool-mddo` org) から取得し、版を固定する。実行には `yanglint` (`libyang3-tools`) も必要 ([docs/api/verification.md](docs/api/verification.md))
+- **`topolint` gem:** GitHub Packages (`ool-mddo` org) から取得し、版を固定する。実行には `yanglint` (`libyang3-tools`) も必要 ([docs/api/verification.md](docs/api/verification.md))。スキーマ検証と `GET .../topology` の XML 応答 ([docs/api/topology_data.md](docs/api/topology_data.md)) で使う
 - **`netomox` gem:** GitHub Packages (`ool-mddo` org) からのみ取得可能。`bundle install` に GitHub 認証が必要
 - **ポート番号:** 9292 に hardcode あり（[lib/api/helpers_usecase.rb](lib/api/helpers_usecase.rb) L50, L64）
   - `external_as_topology` / `iperf_commands` API が自身に HTTP リクエストを送る self-call 設計
 - **URL マッチ順序:** `/layer_type_:layer_type`、`/verify`、`/verify_schema` は `/:layer` より先にマウントする必要がある
-  （[lib/api/topologies/network/snapshot/topology.rb](lib/api/topologies/network/snapshot/topology.rb) L62-63 参照）
+  （[lib/api/topologies/network/snapshot/topology.rb](lib/api/topologies/network/snapshot/topology.rb) L73-74 参照）
 - **`ns_convert_table.json` の事前初期化:** `converted_topology`, `batfish_layer1_topology`,
   `containerlab_topology`, `nodes`, `interfaces`, `config_params` の各 API はスナップショット
   ディレクトリ内の `ns_convert_table.json` が存在することを前提とする。存在しない場合は 404 エラー。
